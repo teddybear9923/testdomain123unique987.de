@@ -3,21 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>testdomain123unique987.de</title>
+<title>Holzbau Ahrend – Zimmerei in Lüneburg</title>
+<meta name="description" content="Dachstühle, Holzrahmenbau, Carports und Sanierung. Zimmerei Holzbau Ahrend aus Lüneburg – Demo-Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #0f1115; color: #e8e8ea; }
-  main { text-align: center; padding: 2rem; }
-  h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); margin: 0 0 .5rem; }
-  p { color: #9aa0aa; margin: 0; }
-  .ok { display: inline-block; margin-top: 1.5rem; padding: .35rem .8rem; border-radius: 999px; background: #143d2a; color: #5fe0a0; font-size: .9rem; }
+  :root {
+    --tanne: #1E3A2F;
+    --tanne-tief: #142820;
+    --ocker: #B8792E;
+    --kalk: #F2F4F1;
+    --schiefer: #262B29;
+    --span: #E3D5B8;
+    --linie: #C9D0CB;
+    --grau: #59625E;
+    --sans: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Literata", Georgia, serif;
+    --breite: 72rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--kalk);
+    color: var(--schiefer);
+    font: 400 1.0625rem/1.7 var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--sans); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+  p { margin: 0 0 1em; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ocker); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--breite); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+  /* Kopf */
+  .kopf { position: absolute; inset: 0 0 auto; z-index: 2; }
+  .kopf .wrap { display: flex; align-items: center; justify-content: space-between; height: 5rem; }
+  .marke { font-family: var(--sans); font-weight: 700; font-size: 1.15rem; color: var(--kalk); text-decoration: none; display: flex; gap: .6rem; align-items: center; }
+  .marke svg { width: 1.6rem; height: 1.6rem; }
+  .kopf nav { display: flex; gap: 1.75rem; font-family: var(--sans); font-weight: 500; }
+  .kopf nav a { color: var(--span); text-decoration: none; }
+  .kopf nav a:hover { color: var(--kalk); }
+
+  /* Hero: Abbundplan */
+  .hero { background: var(--tanne); color: var(--kalk); padding: 9rem 0 0; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: end; }
+  .hero h1 { font-size: clamp(2.6rem, 6.2vw, 5.2rem); }
+  .hero .lead { font-size: 1.2rem; color: var(--span); max-width: 30rem; margin: 1.6rem 0 2.2rem; }
+  .knopf {
+    display: inline-block; font-family: var(--sans); font-weight: 600; font-size: 1.05rem;
+    background: var(--ocker); color: var(--tanne-tief); text-decoration: none;
+    padding: .95rem 1.6rem; border-radius: 3px; transition: background-color .2s;
+  }
+  .knopf:hover { background: #CB8A3C; }
+  .knopf.leise { background: transparent; color: var(--span); box-shadow: inset 0 0 0 1.5px #3F5F52; margin-left: .5rem; }
+  .knopf.leise:hover { background: #24453A; }
+  .hero-text { padding-bottom: 5.5rem; }
+  .plan { width: 100%; height: auto; display: block; }
+  .plan .balken { fill: none; stroke: var(--span); stroke-width: 3; stroke-linecap: square; stroke-dasharray: var(--l); stroke-dashoffset: var(--l); animation: zeichnen .9s cubic-bezier(.6,.1,.3,1) forwards; animation-delay: var(--d); }
+  .plan .first { stroke: var(--ocker); stroke-width: 5; }
+  .plan .mass { stroke: #4E6E61; stroke-width: 1; fill: none; opacity: 0; animation: ein .6s ease forwards 2.6s; }
+  .plan text { fill: #8FA79C; font: 500 13px var(--sans); opacity: 0; animation: ein .6s ease forwards 2.8s; }
+  @keyframes zeichnen { to { stroke-dashoffset: 0; } }
+  @keyframes ein { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .plan .balken { animation: none; stroke-dashoffset: 0; }
+    .plan .mass, .plan text { animation: none; opacity: 1; }
+  }
+  .boden { height: 1.25rem; background: var(--tanne-tief); }
+
+  /* Abschnitte */
+  section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
+  .titel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; margin-bottom: 3.5rem; }
+  .titel h2 { font-size: clamp(2rem, 4vw, 3.1rem); color: var(--tanne); }
+  .titel p { color: var(--grau); max-width: 36rem; margin: 0; align-self: end; }
+
+  /* Leistungen als Liste */
+  .leistungen { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tanne); }
+  .leistungen li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; padding: 2rem 0; border-bottom: 1px solid var(--linie); }
+  .leistungen h3 { font-size: 1.5rem; color: var(--tanne); }
+  .leistungen p { margin: 0; max-width: 38rem; }
+  .leistungen .detail { display: block; margin-top: .6rem; font-family: var(--sans); font-size: .95rem; color: var(--ocker); font-weight: 600; }
+
+  /* Ablauf */
+  .ablauf { background: var(--span); }
+  .ablauf .titel h2 { color: var(--tanne-tief); }
+  .ablauf .titel p { color: #5A5240; }
+  .schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; counter-reset: s; }
+  .schritte li { counter-increment: s; padding: 0 1.5rem 0 0; position: relative; }
+  .schritte li::before {
+    content: counter(s); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: var(--tanne); color: var(--span); font: 700 1.1rem var(--sans); margin-bottom: 1.25rem; position: relative; z-index: 1;
+  }
+  .schritte li::after { content: ""; position: absolute; top: 1.375rem; left: 2.75rem; right: 0; height: 2px; background: #B9A983; }
+  .schritte li:last-child::after { display: none; }
+  .schritte h3 { font-size: 1.2rem; color: var(--tanne-tief); margin-bottom: .5rem; }
+  .schritte p { font-size: .98rem; color: #4A4436; margin: 0; }
+
+  /* Referenzen */
+  .projekte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .projekt figure { margin: 0 0 1.25rem; aspect-ratio: 4 / 3; background: var(--tanne); position: relative; overflow: hidden; border-radius: 2px; }
+  .projekt figure svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .projekt h3 { font-size: 1.3rem; color: var(--tanne); margin-bottom: .35rem; }
+  .projekt .ort { color: var(--grau); font-size: .95rem; margin-bottom: .9rem; }
+  .werte { display: flex; gap: 1.75rem; margin: 0; padding-top: .9rem; border-top: 1px solid var(--linie); }
+  .werte div { display: flex; flex-direction: column-reverse; }
+  .werte dt { font-size: .85rem; color: var(--grau); }
+  .werte dd { margin: 0; font: 700 1.25rem var(--sans); color: var(--schiefer); }
+
+  /* Kontakt */
+  .kontakt { background: var(--schiefer); color: var(--kalk); }
+  .kontakt .titel h2 { color: var(--kalk); }
+  .kontakt .titel p { color: #AEB8B3; }
+  .kanaele { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; border-top: 1px solid #434A47; padding-top: 2.5rem; }
+  .kanaele h3 { font: 500 .95rem var(--sans); color: #AEB8B3; letter-spacing: 0; margin-bottom: .5rem; }
+  .kanaele a, .kanaele address { font: 600 1.35rem/1.4 var(--sans); font-style: normal; color: var(--kalk); text-decoration: none; }
+  .kanaele a:hover { color: var(--ocker); }
+  .kanaele small { display: block; font: 400 .95rem var(--serif); color: #AEB8B3; margin-top: .4rem; }
+
+  footer { background: var(--schiefer); color: #8C9792; font-size: .9rem; border-top: 1px solid #434A47; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.75rem; padding-bottom: 1.75rem; flex-wrap: wrap; }
+  footer a { color: #C3CBC7; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .titel, .leistungen li { grid-template-columns: 1fr; gap: 1rem; }
+    .hero { padding-top: 7rem; }
+    .hero-text { padding-bottom: 1rem; }
+    .titel { margin-bottom: 2.5rem; }
+    .schritte { grid-template-columns: 1fr; gap: 2rem; }
+    .schritte li { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1.25rem; padding: 0; }
+    .schritte li::before { grid-row: span 2; margin: 0; }
+    .schritte li::after { top: 2.75rem; bottom: -2rem; left: 1.31rem; right: auto; width: 2px; height: auto; }
+    .projekte, .kanaele { grid-template-columns: 1fr; }
+    .kopf nav a:not(:last-child) { display: none; }
+  }
 </style>
 </head>
 <body>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 16 6l13 20M9 26l7-11 7 11M16 6v20" fill="none" stroke="#B8792E" stroke-width="3" stroke-linejoin="round"/></svg>
+      Holzbau Ahrend
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <h1>testdomain123unique987.de</h1>
-  <p>Testseite – veröffentlicht von Zentrale über GitHub Pages.</p>
-  <span class="ok">Läuft ✓</span>
+  <section class="hero" aria-labelledby="hero-titel">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-titel">Dachstühle, die Generationen tragen.</h1>
+        <p class="lead">Zimmerei in Lüneburg. Wir planen, binden ab und richten auf – vom Carport bis zum kompletten Holzhaus, mit Holz aus Norddeutschland.</p>
+        <a class="knopf" href="#kontakt">Projekt anfragen</a>
+        <a class="knopf leise" href="#projekte">Projekte ansehen</a>
+      </div>
+
+      <!-- Abbundplan eines Pfettendachs: zeichnet sich einmal beim Laden -->
+      <svg class="plan" viewBox="0 0 640 420" role="img" aria-label="Linienzeichnung eines Dachstuhls">
+        <line class="balken" x1="40"  y1="380" x2="600" y2="380" style="--l:560;--d:.1s"/>
+        <line class="balken" x1="40"  y1="380" x2="320" y2="90"  style="--l:404;--d:.5s"/>
+        <line class="balken" x1="600" y1="380" x2="320" y2="90"  style="--l:404;--d:.5s"/>
+        <line class="balken" x1="320" y1="90"  x2="320" y2="380" style="--l:290;--d:1.0s"/>
+        <line class="balken" x1="133" y1="284" x2="507" y2="284" style="--l:374;--d:1.3s"/>
+        <line class="balken" x1="186" y1="380" x2="226" y2="284" style="--l:104;--d:1.6s"/>
+        <line class="balken" x1="454" y1="380" x2="414" y2="284" style="--l:104;--d:1.6s"/>
+        <line class="balken" x1="226" y1="284" x2="320" y2="187" style="--l:135;--d:1.8s"/>
+        <line class="balken" x1="414" y1="284" x2="320" y2="187" style="--l:135;--d:1.8s"/>
+        <line class="balken first" x1="296" y1="90" x2="344" y2="90" style="--l:48;--d:2.2s"/>
+        <path class="mass" d="M40 405h560M40 399v12M600 399v12M620 380V90M614 380h12M614 90h12"/>
+        <text x="300" y="400">10,80 m</text>
+        <text x="572" y="240" transform="rotate(-90 572 240)">Firsthöhe 5,60 m</text>
+        <text x="370" y="84">First</text>
+      </svg>
+    </div>
+    <div class="boden" aria-hidden="true"></div>
+  </section>
+
+  <section id="leistungen" aria-labelledby="leistungen-titel">
+    <div class="wrap">
+      <div class="titel">
+        <h2 id="leistungen-titel">Was wir bauen</h2>
+        <p>Jedes Bauteil wird bei uns in der Halle abgebunden und auf der Baustelle in wenigen Tagen aufgestellt. Das spart Zeit und schützt das Holz vor Regen.</p>
+      </div>
+      <ul class="leistungen">
+        <li>
+          <h3>Dachstühle</h3>
+          <p>Neubau und Erneuerung von Sattel-, Walm- und Pultdächern. Wir rechnen die Statik mit unserem Ingenieur und übernehmen auf Wunsch die Dämmung.
+            <span class="detail">Aufrichten meist an einem Tag</span></p>
+        </li>
+        <li>
+          <h3>Holzrahmenbau</h3>
+          <p>Anbauten, Aufstockungen und ganze Einfamilienhäuser in Holzrahmenbauweise – wärmegedämmt, schnell bezugsfertig und mit gesundem Raumklima.
+            <span class="detail">Wände mit Dämmung vorgefertigt</span></p>
+        </li>
+        <li>
+          <h3>Carports und Terrassen</h3>
+          <p>Aus Lärche oder Douglasie, mit Gründach, Geräteraum oder Solardach. Passend zum Haus geplant, nicht aus dem Katalog.
+            <span class="detail">Feste Preise ab Aufmaß</span></p>
+        </li>
+        <li>
+          <h3>Sanierung und Fachwerk</h3>
+          <p>Wir tauschen morsche Balken, setzen Fachwerk instand und dämmen alte Dächer nach. Mit Gefühl für den Bestand und die Vorgaben des Denkmalschutzes.
+            <span class="detail">Begutachtung vor Ort kostenlos</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ablauf" class="ablauf" aria-labelledby="ablauf-titel">
+    <div class="wrap">
+      <div class="titel">
+        <h2 id="ablauf-titel">So läuft Ihr Projekt</h2>
+        <p>Von der ersten Nachricht bis zum Richtfest haben Sie einen festen Ansprechpartner, der auch auf der Baustelle steht.</p>
+      </div>
+      <ol class="schritte">
+        <li><h3>Anfrage</h3><p>Sie schildern Ihr Vorhaben per Telefon oder E-Mail.</p></li>
+        <li><h3>Aufmaß</h3><p>Wir kommen vorbei, messen aus und klären die Details.</p></li>
+        <li><h3>Angebot</h3><p>Innerhalb einer Woche erhalten Sie einen Festpreis.</p></li>
+        <li><h3>Abbund</h3><p>Alle Balken werden in unserer Halle passgenau gefertigt.</p></li>
+        <li><h3>Richtfest</h3><p>Aufrichten in wenigen Tagen – den Richtkranz bringen wir mit.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projekte" aria-labelledby="projekte-titel">
+    <div class="wrap">
+      <div class="titel">
+        <h2 id="projekte-titel">Zuletzt aufgerichtet</h2>
+        <p>Drei Projekte aus dem letzten Jahr – zwei Neubauten und eine Sanierung im Bestand.</p>
+      </div>
+      <div class="projekte">
+        <article class="projekt">
+          <figure aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#1E3A2F"/><path d="M40 250 200 90l160 160" fill="none" stroke="#E3D5B8" stroke-width="4"/><path d="M80 250V210h240v40M200 90v160M120 210l80-80 80 80" fill="none" stroke="#B8792E" stroke-width="3"/></svg>
+          </figure>
+          <h3>Einfamilienhaus in Reppenstedt</h3>
+          <p class="ort">Holzrahmenbau mit Satteldach</p>
+          <dl class="werte"><div><dt>Holz</dt><dd>38 m³</dd></div><div><dt>Bauzeit</dt><dd>9 Wochen</dd></div></dl>
+        </article>
+        <article class="projekt">
+          <figure aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#24453A"/><path d="M30 120h340M50 120v130M350 120v130M200 120v130M50 160l40-40M350 160l-40-40M200 160l-40-40M200 160l40-40" fill="none" stroke="#E3D5B8" stroke-width="4"/><path d="M30 110h340" stroke="#B8792E" stroke-width="6"/></svg>
+          </figure>
+          <h3>Doppelcarport in Adendorf</h3>
+          <p class="ort">Lärche mit extensivem Gründach</p>
+          <dl class="werte"><div><dt>Fläche</dt><dd>42 m²</dd></div><div><dt>Montage</dt><dd>3 Tage</dd></div></dl>
+        </article>
+        <article class="projekt">
+          <figure aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#2E4A3F"/><path d="M60 260V110l140-60 140 60v150Z" fill="none" stroke="#E3D5B8" stroke-width="4"/><path d="M60 160h280M60 210h280M130 110v150M200 50v210M270 110v150M60 110l70 50M340 110l-70 50M130 210l70-50 70 50" fill="none" stroke="#B8792E" stroke-width="3"/></svg>
+          </figure>
+          <h3>Fachwerkhaus in der Altstadt</h3>
+          <p class="ort">Sanierung unter Denkmalschutz</p>
+          <dl class="werte"><div><dt>Balken getauscht</dt><dd>64</dd></div><div><dt>Baujahr</dt><dd>1712</dd></div></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="kontakt" aria-labelledby="kontakt-titel">
+    <div class="wrap">
+      <div class="titel">
+        <h2 id="kontakt-titel">Erzählen Sie uns von Ihrem Vorhaben</h2>
+        <p>Am schnellsten erreichen Sie uns morgens vor sieben oder nach Feierabend. Für ein Aufmaß kommen wir im ganzen Landkreis vorbei.</p>
+      </div>
+      <div class="kanaele">
+        <div>
+          <h3>Telefon</h3>
+          <a href="tel:+494131000000">04131 00 00 00</a>
+          <small>Mo–Fr, 6:30–17:00 Uhr</small>
+        </div>
+        <div>
+          <h3>E-Mail</h3>
+          <a href="mailto:info@testdomain123unique987.de">info@testdomain123unique987.de</a>
+          <small>Antwort innerhalb eines Werktags</small>
+        </div>
+        <div>
+          <h3>Werkstatt</h3>
+          <address>Zimmererweg 4<br>21337 Lüneburg</address>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>Holzbau Ahrend ist ein erfundenes Unternehmen – dies ist eine Demo-Website.</span>
+    <a href="impressum.html">Impressum</a>
+  </div>
+</footer>
+
 </body>
 </html>
